@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Accountability">
+    <title>Accountability Cyberdeck</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            font-family: "Segoe UI", Trebuchet MS, system-ui, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .header-text {
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 14px;
+            color: #d4af7a;
+            margin-bottom: 0.5rem;
+        }
+
+        .title {
+            font-family: 'Crimson Text', serif;
+            font-size: 48px;
+            font-weight: 600;
+            margin: 0;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro-line {
+            font-size: 15px;
+            color: #aaaaaa;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .button-home {
+            background: transparent;
+            border: 2px solid #d4af7a;
+            color: #d4af7a;
+            padding: 16px 48px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Crimson Text', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 0;
+            width: 100%;
+            max-width: 400px;
+            margin: 2rem auto 0;
+            display: block;
+        }
+
+        .button-home:hover {
+            background: rgba(212, 175, 122, 0.1);
+            box-shadow: 0 0 20px rgba(212, 175, 122, 0.3);
+        }
+
+        .button-home:active {
+            transform: scale(0.98);
+        }
+
+        .timer-container {
+            text-align: center;
+            margin: 3rem 0;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .timer-display {
+            font-family: 'Courier New', monospace;
+            font-size: 72px;
+            font-weight: 600;
+            color: #d4af7a;
+            letter-spacing: 4px;
+            margin: 1rem 0;
+        }
+
+        .timer-label {
+            font-size: 13px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .timer-note {
+            font-size: 13px;
+            color: #888888;
+            margin: 1rem 0 0;
+        }
+
+        .checklist {
+            max-width: 500px;
+            margin: 2rem auto 0;
+            animation: fadeIn 0.8s ease-in 0.2s backwards;
+        }
+
+        .checklist-item {
+            background: rgba(212, 175, 122, 0.05);
+            border: 1px solid rgba(212, 175, 122, 0.2);
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .task-time {
+            font-size: 12px;
+            color: #888888;
+        }
+
+        .reset-button {
+            background: transparent;
+            border: 1px solid #666666;
+            color: #888888;
+            padding: 8px 16px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-radius: 0;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .reset-button:hover {
+            border-color: #888888;
+            color: #aaaaaa;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .checklist-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .checklist-container {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="welcome-text">
+            <div class="header-text">Evening Accountability</div>
+            <h1 class="title">Welcome Home</h1>
+            <p class="intro-line">
+                Take a moment. Tap below when you're ready to settle in for your evening routine.
+            </p>
+            <button class="button-home" onclick="startTimer()">I'm Home</button>
+        </div>
+
+        <!-- Timer Screen -->
+        <div id="timer-screen" class="hidden">
+            <div class="timer-container">
+                <div class="timer-label">Time until check-in</div>
+                <div class="timer-display" id="timer-display">60:00</div>
+                <p class="timer-note">Use this time to decompress and prepare for your evening.</p>
+            </div>
+
+            <div class="checklist">
+                <div class="header-text checklist-header">Your Evening Routine</div>
+                <div class="checklist-item">
+                    <span class="task-name">Decompression</span>
+                    <span class="task-time">6:00–6:15 PM</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="task-name">Creative work</span>
+                    <span class="task-time">6:15–7:00 PM</span>
+                </div>
+                <div class="checklist-item">
+                    <span class="task-name">Skincare routine</span>
+                    <span class="task-time">7:00–7:15 PM</span>
+                </div>
+            </div>
+
+            <div class="checklist-container">
+                <button class="reset-button" onclick="resetTimer()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let timeLeft = 3600;
+        let timerInterval = null;
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timer-display').textContent = 
+                `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('timer-screen').classList.remove('hidden');
+            
+            if (timerInterval) clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert('Time for your evening check-in!');
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 3600;
+            document.getElementById('timer-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            updateTimerDisplay();
+        }
+
+        updateTimerDisplay();
+    </script>
+</body>
+</html>
